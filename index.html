@@ -5,9 +5,10 @@
 *{box-sizing:border-box}body{max-width:1140px;margin:42px auto;padding:0 24px 60px;color:#202b32;background:#faf9f5;font:15px/1.5 system-ui}h1{font: bold clamp(32px,5vw,56px)/1.15 Georgia;margin:8px 0 16px;letter-spacing:-.035em}header{color:#116759;font-weight:700;letter-spacing:.12em;font-size:12px}p{margin:8px 0;color:#4f5f65}nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 12px}input,select{font:inherit;border:1px solid #b7c1bf;border-radius:6px;background:white;padding:9px;color:inherit}input{flex:1;min-width:150px}table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}th{background:#163b3b;position:sticky;top:0;text-align:left;color:white;white-space:nowrap}td,th{padding:12px 10px}td{border-bottom:1px solid #d9ded9}td:nth-child(1){font-weight:600;width:38%}td:last-child{width:30%;font-size:13px;color:#546368}td:nth-child(3),td:nth-child(4){font-weight:650}tbody tr:hover{background:#edf1e9}button{color:inherit;border:0;background:none;font:inherit;cursor:pointer;padding:0}a{color:#006b63;text-underline-offset:3px;text-decoration-color:#99beba}a:hover{text-decoration-color:currentColor}details{margin:14px 0}summary{cursor:pointer;color:#006b63}#count{margin-left:auto;font-weight:600}small{color:#66787d;font-size:13px}#source a{display:inline-block;margin:0 14px 4px 0}.short{display:none}
 @media(max-width:760px){body{margin-top:20px;padding:0 10px;font-size:13px}td,th{padding:10px 5px}td:last-child,th:last-child,.long{display:none}.short{display:inline}td:first-child{width:52%}input{width:100%;flex:auto}select{max-width:55%}#count{width:100%}td small{display:block;font-size:11px;font-weight:400}}
 @media print{nav,details{display:none}th{position:static;color:black}tr{break-inside:avoid}}
-.trailer{display:flex;align-items:center;gap:6px;width:fit-content;padding:4px 0 2px;font-size:13px;font-weight:500;text-decoration:none}
+.film-links{display:flex;flex-wrap:wrap;gap:0 18px}
+.film-links a{display:flex;align-items:center;gap:6px;width:fit-content;padding:4px 0 2px;font-size:13px;font-weight:500;text-decoration:none}
 .trailer::before{content:"";border-left:8px solid #c23227;border-top:5px solid transparent;border-bottom:5px solid transparent}
-.trailer:hover,.trailer:focus-visible{text-decoration:underline}
+.film-links a:hover,.film-links a:focus-visible{text-decoration:underline}
 .synopsis{margin:4px 0 1px;color:#40545b;font:400 14px/1.45 system-ui}
 tbody td{vertical-align:top}
 @media(min-width:761px){td:first-child{width:48%}td:last-child{width:20%}}
@@ -42,7 +43,11 @@ function draw(){
  const synopsis=create('p');
  synopsis.className='synopsis';
  synopsis.textContent=description;
- cell.append(synopsis,trailer);
+ const filmLinks=create('div'),letterboxd=link('Letterboxd',lu);
+ filmLinks.className='film-links';
+ letterboxd.setAttribute('aria-label','View '+title+' ('+year+') on Letterboxd');
+ filmLinks.append(trailer,letterboxd);
+ cell.append(synopsis,filmLinks);
  const sub=create('small');sub.className='short';sub.textContent=sources;cell.append(sub);
  tr.insertCell().textContent=year||'—';tr.insertCell().append(link(rt==null?'—':rt+'%',ru));tr.insertCell().append(link(lb==null?'—':lb.toFixed(2),lu));tr.insertCell().textContent=n;tr.insertCell().textContent=sources;
  }}
